@@ -3,12 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dil Se - Download</title>
+<title>Dil Se Connect</title>
+<style>
+body{background:#0A001A;color:white;text-align:center;font-family:sans-serif;padding:60px 20px}
+a{display:inline-block;background:#e91e63;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;margin:10px}
+</style>
 </head>
-<body style="background:#0A001A;color:white;text-align:center;font-family:sans-serif;padding:60px 20px">
-<h1>❤️ Dil Se</h1>
-<p>App download karein</p>
-<a href="https://github.com/s21558175-hue/dil-se-download/releases/latest/download/app-release.apk"
- style="display:inline-block;background:#e91e63;color:white;padding:14px 28px;border-radius:30px;text-decoration:none">APK Download करें</a>
+<body>
+<h1>❤️ Dil Se Connect</h1>
+<a id="open" style="display:none">🎙️ Room में जाएँ</a>
+<p>App नहीं है? पहले download करें</p>
+<a href="https://github.com/s21558175-hue/dil-se-download/releases/latest/download/app-release.apk">APK Download करें</a>
+<script>
+var p = new URLSearchParams(location.search);
+var noapp = p.has('noapp');
+p.delete('noapp');
+if (p.has('section')) {
+  var back = location.origin + location.pathname + '?' + p.toString() + '&noapp=1';
+  var url = 'intent://room?' + p.toString() +
+    '#Intent;scheme=dilse;package=com.dilseconnect.dil_se_connect;' +
+    'S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  var btn = document.getElementById('open');
+  btn.href = url;
+  btn.style.display = 'inline-block';
+  if (!noapp) location.href = url;
+}
+</script>
 </body>
 </html>
